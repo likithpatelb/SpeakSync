@@ -12,7 +12,9 @@ import type {
   TranscriptionUpdatePayload,
 } from "@/types/transcription";
 
-const API_BASE = "/api/v1";
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL || "/api/v1"
+).replace(/\/$/, "");
 
 export class ApiError extends Error {
   code: string;
@@ -57,22 +59,22 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   return body as T;
 }
-
+export function fetchHealth(): Promise<HealthStatus> {
+  return request<HealthStatus>("/health");
+}
 export function getWebSocketTranscribeUrl(): string {
   const envUrl = import.meta.env.VITE_WS_BASE_URL as string | undefined;
-  if (typeof window !== "undefined") {
-    // Prefer same-origin WS proxy in dev so localhost/127.0.0.1 and ports stay seamless
-    const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    return `${proto}//${window.location.host}/api/v1/ws/transcribe`;
-  }
+
   if (envUrl) {
     return `${envUrl.replace(/\/$/, "")}/ws/transcribe`;
   }
-  return "ws://localhost:8000/api/v1/ws/transcribe";
-}
 
-export function fetchHealth(): Promise<HealthStatus> {
-  return request<HealthStatus>("/health");
+  if (typeof window !== "undefined") {
+    const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+    return `${proto}//${window.location.host}/api/v1/ws/transcribe`;
+  }
+
+  return "ws://localhost:8000/api/v1/ws/transcribe";
 }
 
 export function fetchDashboardStats(): Promise<DashboardStats> {
