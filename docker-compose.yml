@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vaniflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vaniflow
+      POSTGRES_PASSWORD: vaniflow_dev_password
+      POSTGRES_DB: vaniflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaniflow -d vaniflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vaniflow-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: VaniFlow
+      APP_ENV: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+asyncpg://vaniflow:vaniflow_dev_password@db:5432/vaniflow
+      DATABASE_URL_SYNC: postgresql+psycopg://vaniflow:vaniflow_dev_password@db:5432/vaniflow
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000"]'
+      WHISPER_MODEL_SIZE: ${WHISPER_MODEL_SIZE:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      WHISPER_DOWNLOAD_ROOT: /app/models
+    ports:
+      - "8000:8000"
+    volumes:
+      - whisper_models:/app/models
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vaniflow-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+      VITE_WS_BASE_URL: ws://localhost:8000/api/v1
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgres_data:
+  whisper_models:

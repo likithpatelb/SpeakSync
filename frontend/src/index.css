@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aurora-bg: #f8fafc;
+  --aurora-surface: rgba(255, 255, 255, 0.88);
+  --aurora-border: rgba(15, 23, 42, 0.08);
+  --aurora-text-primary: #0f172a;
+  --aurora-text-secondary: #475569;
+  --aurora-text-muted: #64748b;
+}
+
+.dark {
+  --aurora-bg: #0b0f1a;
+  --aurora-surface: rgba(255, 255, 255, 0.04);
+  --aurora-border: rgba(255, 255, 255, 0.08);
+  --aurora-text-primary: #f1f5f9;
+  --aurora-text-secondary: #94a3b8;
+  --aurora-text-muted: #64748b;
+}
+
+@layer base {
+  body {
+    background-color: var(--aurora-bg);
+    color: var(--aurora-text-primary);
+    @apply font-sans transition-colors duration-200;
+  }
+}
+
+.aurora-canvas {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(79, 70, 229, 0.08), transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(34, 211, 238, 0.07), transparent 36%);
+}
+
+.dark .aurora-canvas {
+  background-color: #0b0f1a;
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(79, 70, 229, 0.15), transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(34, 211, 238, 0.1), transparent 40%);
+}
+
+.aurora-glass {
+  background: var(--aurora-surface);
+  border: 1px solid var(--aurora-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-in,
+  .animate-aurora-drift,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
