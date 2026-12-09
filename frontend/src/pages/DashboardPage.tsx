@@ -471,7 +471,7 @@ export function DashboardPage() {
                     <span>{formatRelativeTime(item.created_at)}</span>
                     <Link
                       to={`/transcriptions/${item.id}`}
-                      className="rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-transparent hover:bg-slate-100 dark:hover:bg-white/[0.08] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="rounded-lg border border-indigo-200 dark:border-indigo-400/20 bg-indigo-50/70 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 hover:border-indigo-300 dark:hover:border-indigo-400/40 hover:shadow-sm px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1526] active:scale-95"
                     >
                       Open
                     </Link>
