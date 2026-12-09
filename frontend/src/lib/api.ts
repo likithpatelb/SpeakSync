@@ -31,13 +31,25 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-    ...init,
-  });
+    let response: Response;
+
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+      ...init,
+    });
+  } catch (error) {
+    throw new ApiError(
+      "NETWORK_ERROR",
+      error instanceof Error
+        ? error.message
+        : "Unable to connect to the server. Please check your connection.",
+      0
+    );
+  }
 
   if (response.status === 204) {
     return undefined as T;
