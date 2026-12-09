@@ -463,7 +463,7 @@ export function DashboardPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0 text-xs text-slate-500 dark:text-[#94A3B8] pl-2 sm:pl-0">
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0 text-xs text-slate-500 dark:text-[#94A3B8] pl-2 sm:pl-0">
                     <span className="font-mono">
                       {formatDuration(item.duration_seconds)}
                     </span>
